@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrotomon Battle Arena - Campo di Battaglia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .setup-area {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #dee2e6;
+        }
+
+        .fighters-setup {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .fighter-select {
+            text-align: center;
+        }
+
+        .fighter-select h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+        }
+
+        .vs-text {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .start-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .start-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* Campo di battaglia stile Pokémon */
+        .battle-field {
+            height: 400px;
+            background: 
+                radial-gradient(ellipse 300px 100px at 25% 80%, rgba(34, 139, 34, 0.3) 0%, transparent 100%),
+                radial-gradient(ellipse 300px 100px at 75% 80%, rgba(34, 139, 34, 0.3) 0%, transparent 100%),
+                linear-gradient(180deg, #87CEEB 0%, #98FB98 50%, #228B22 100%);
+            position: relative;
+            display: none;
+            overflow: hidden;
+        }
+
+        .battle-field.active {
+            display: block;
+        }
+
+        /* Posizioni dei combattenti */
+        .fighter-sprite {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+        }
+
+        .fighter-sprite img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .fighter-sprite .placeholder {
+            font-size: 80px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Posizioni iniziali */
+        .fighter1 {
+            bottom: 80px;
+            left: 120px;
+        }
+
+        .fighter2 {
+            bottom: 80px;
+            right: 120px;
+        }
+
+        /* Animazioni di attacco */
+        .fighter1.attacking {
+            transform: translateX(200px) translateY(-50px);
+        }
+
+        .fighter2.attacking {
+            transform: translateX(-200px) translateY(-50px);
+        }
+
+        /* UI di battaglia */
+        .battle-ui {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 20px;
+            display: none;
+        }
+
+        .battle-ui.active {
+            display: block;
+        }
+
+        .ui-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .fighter-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .fighter-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .health-bar {
+            background: rgba(0,0,0,0.3);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .health-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+        }
+
+        .health-fill.low {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+        }
+
+        .lives-count {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Dice Roller Container */
+        .dice-container {
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        /* Dado 3D CSS */
+        .dice-3d {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .dice-face {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .dice-face:nth-child(1) { transform: rotateY(0deg) translateZ(40px); }
+        .dice-face:nth-child(2) { transform: rotateY(90deg) translateZ(40px); }
+        .dice-face:nth-child(3) { transform: rotateY(180deg) translateZ(40px); }
+        .dice-face:nth-child(4) { transform: rotateY(-90deg) translateZ(40px); }
+        .dice-face:nth-child(5) { transform: rotateX(90deg) translateZ(40px); }
+        .dice-face:nth-child(6) { transform: rotateX(-90deg) translateZ(40px); }
+
+        /* Puntini del dado */
+        .dice-dot {
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        /* Configurazioni puntini per ogni faccia */
+        .face-1 .dice-dot { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .face-2 .dice-dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-2 .dice-dot:nth-child(2) { bottom: 25%; right: 25%; }
+
+        .face-3 .dice-dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-3 .dice-dot:nth-child(2) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .face-3 .dice-dot:nth-child(3) { bottom: 25%; right: 25%; }
+
+        .face-4 .dice-dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-4 .dice-dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-4 .dice-dot:nth-child(3) { bottom: 25%; left: 25%; }
+        .face-4 .dice-dot:nth-child(4) { bottom: 25%; right: 25%; }
+
+        .face-5 .dice-dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-5 .dice-dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-5 .dice-dot:nth-child(3) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .face-5 .dice-dot:nth-child(4) { bottom: 25%; left: 25%; }
+        .face-5 .dice-dot:nth-child(5) { bottom: 25%; right: 25%; }
+
+        .face-6 .dice-dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-6 .dice-dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-6 .dice-dot:nth-child(3) { top: 50%; left: 25%; }
+        .face-6 .dice-dot:nth-child(4) { top: 50%; right: 25%; }
+        .face-6 .dice-dot:nth-child(5) { bottom: 25%; left: 25%; }
+        .face-6 .dice-dot:nth-child(6) { bottom: 25%; right: 25%; }
+
+        /* Animazione rotazione dado */
+        .dice-3d.rolling {
+            animation: diceRoll 2s ease-out;
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            25% { transform: rotateX(450deg) rotateY(180deg); }
+            50% { transform: rotateX(720deg) rotateY(360deg); }
+            75% { transform: rotateX(900deg) rotateY(540deg); }
+            100% { transform: rotateX(1080deg) rotateY(720deg); }
+        }
+
+        /* Icosaedro D20 CSS */
+        .d20-container {
+            perspective: 1000px;
+            margin: 20px auto;
+        }
+
+        .d20-icosahedron {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            margin: 0 auto;
+            transition: transform 0.5s;
+        }
+
+        .d20-face {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            transform-origin: center;
+        }
+
+        /* Triangoli dell'icosaedro - simuliamo con triangoli CSS */
+        .d20-face {
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 60px solid #3498db;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .d20-face::after {
+            content: attr(data-value);
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Posizionamento facce icosaedro */
+        .d20-face:nth-child(1) { transform: rotateY(0deg) rotateX(0deg) translateZ(50px); }
+        .d20-face:nth-child(2) { transform: rotateY(36deg) rotateX(26.57deg) translateZ(50px); }
+        .d20-face:nth-child(3) { transform: rotateY(72deg) rotateX(26.57deg) translateZ(50px); }
+        .d20-face:nth-child(4) { transform: rotateY(108deg) rotateX(26.57deg) translateZ(50px); }
+        .d20-face:nth-child(5) { transform: rotateY(144deg) rotateX(26.57deg) translateZ(50px); }
+        .d20-face:nth-child(6) { transform: rotateY(180deg) rotateX(0deg) translateZ(50px); }
+        .d20-face:nth-child(7) { transform: rotateY(216deg) rotateX(-26.57deg) translateZ(50px); }
+        .d20-face:nth-child(8) { transform: rotateY(252deg) rotateX(-26.57deg) translateZ(50px); }
+        .d20-face:nth-child(9) { transform: rotateY(288deg) rotateX(-26.57deg) translateZ(50px); }
+        .d20-face:nth-child(10) { transform: rotateY(324deg) rotateX(-26.57deg) translateZ(50px); }
+
+        /* Versione semplificata ma efficace */
+        .d20-simple {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 50%, #1f618d 100%);
+            clip-path: polygon(50% 0%, 0% 38%, 19% 100%, 81% 100%, 100% 38%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin: 20px auto;
+            box-shadow: 
+                0 8px 20px rgba(52, 152, 219, 0.4),
+                inset 0 2px 4px rgba(255,255,255,0.3),
+                inset 0 -2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-shadow: 
+                0 2px 4px rgba(0,0,0,0.5),
+                0 0 10px rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .d20-simple::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 20px;
+            height: 8px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+            filter: blur(1px);
+        }
+
+        .d20-simple.rolling {
+            animation: icosahedronRoll 2s ease-out;
+        }
+
+        @keyframes icosahedronRoll {
+            0% { 
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+                filter: brightness(1);
+            }
+            25% { 
+                transform: rotateX(180deg) rotateY(180deg) rotateZ(90deg) scale(1.3);
+                filter: brightness(1.2);
+            }
+            50% { 
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg) scale(0.8);
+                filter: brightness(0.9);
+            }
+            75% { 
+                transform: rotateX(540deg) rotateY(540deg) rotateZ(270deg) scale(1.2);
+                filter: brightness(1.3);
+            }
+            100% { 
+                transform: rotateX(720deg) rotateY(720deg) rotateZ(360deg) scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        .dice-result {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        /* Controlli */
+        .battle-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+
+        .action-btn:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+        }
+
+        /* Log di battaglia */
+        .battle-log {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .log-attack { background: rgba(231, 76, 60, 0.3); }
+        .log-miss { background: rgba(149, 165, 166, 0.3); }
+        .log-victory { background: rgba(241, 196, 15, 0.3); font-weight: bold; }
+
+        /* Indicatore vincitore */
+        .winner-indicator {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: victoryBounce 2s infinite alternate;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        @keyframes victoryBounce {
+            0% { 
+                transform: translateX(-50%) translateY(0) scale(1); 
+                box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+            }
+            100% { 
+                transform: translateX(-50%) translateY(-8px) scale(1.05); 
+                box-shadow: 0 8px 25px rgba(243, 156, 18, 0.6);
+            }
+        }
+
+        /* Animazione sconfitta sprite */
+        .fighter-sprite.defeated {
+            animation: defeatFall 2s ease-in forwards;
+        }
+
+        @keyframes defeatFall {
+            0% { 
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            20% { 
+                transform: translateY(-20px) scale(0.95) rotate(-5deg);
+                opacity: 0.9;
+            }
+            50% { 
+                transform: translateY(10px) scale(0.8) rotate(5deg);
+                opacity: 0.7;
+            }
+            80% { 
+                transform: translateY(150px) scale(0.6) rotate(-10deg);
+                opacity: 0.3;
+            }
+            100% { 
+                transform: translateY(300px) scale(0.3) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animazione vittoria sprite */
+        .fighter-sprite.victorious {
+            animation: victoryDance 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes victoryDance {
+            0% { 
+                transform: translateY(0) scale(1);
+                filter: brightness(1);
+            }
+            100% { 
+                transform: translateY(-15px) scale(1.1);
+                filter: brightness(1.2) drop-shadow(0 0 20px rgba(241, 196, 15, 0.6));
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .fighters-setup {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .vs-text {
+                font-size: 2rem;
+                order: -1;
+            }
+
+            .ui-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .battle-field {
+                height: 300px;
+            }
+
+            .fighter-sprite {
+                width: 120px;
+                height: 120px;
+                font-size: 60px;
+            }
+
+            .fighter1 { 
+                left: 60px; 
+                bottom: 40px;
+            }
+            
+            .fighter2 { 
+                right: 60px; 
+                bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="home-btn">🏠 Home</a>
+            <h1>⚔️ Campo di Battaglia Scrotomon</h1>
+            <p>Combattimenti strategici a turni</p>
+        </div>
+
+        <!-- Setup Area -->
+        <div class="setup-area" id="setup-area">
+            <div class="fighters-setup">
+                <div class="fighter-select">
+                    <h3>🔥 Combattente 1</h3>
+                    <select id="fighter1-select" disabled>
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+                
+                <div class="vs-text">VS</div>
+                
+                <div class="fighter-select">
+                    <h3>💧 Combattente 2</h3>
+                    <select id="fighter2-select" disabled>
+                        <option value="">Caricamento...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="start-btn" id="start-btn" disabled onclick="startBattle()">
+                ⚔️ Inizia Battaglia
+            </button>
+        </div>
+
+        <!-- Campo di Battaglia -->
+        <div class="battle-field" id="battle-field">
+            <div class="fighter-sprite fighter1" id="sprite1">
+                <div class="placeholder">⚔️</div>
+            </div>
+            <div class="fighter-sprite fighter2" id="sprite2">
+                <div class="placeholder">⚔️</div>
+            </div>
+        </div>
+
+        <!-- UI di Battaglia -->
+        <div class="battle-ui" id="battle-ui">
+            <div class="ui-grid">
+                <div class="fighter-info">
+                    <div class="fighter-name" id="name1">Combattente 1</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="health1" style="width: 100%"></div>
+                    </div>
+                    <div class="lives-count" id="lives1">❤️ 0</div>
+                </div>
+
+                <div class="dice-container">
+                    <!-- Icosaedro D20 animato -->
+                    <div class="d20-simple" id="d20-display">20</div>
+                    <div class="dice-result" id="dice-result"></div>
+                </div>
+
+                <div class="fighter-info">
+                    <div class="fighter-name" id="name2">Combattente 2</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="health2" style="width: 100%"></div>
+                    </div>
+                    <div class="lives-count" id="lives2">❤️ 0</div>
+                </div>
+            </div>
+
+            <div class="battle-controls">
+                <button class="action-btn" onclick="performAttack()" id="attack-btn">
+                    🎲 Attacca!
+                </button>
+                <button class="action-btn" onclick="resetBattle()">
+                    🔄 Nuova Battaglia
+                </button>
+            </div>
+
+            <div class="battle-log" id="battle-log">
+                <div class="log-entry">Battaglia pronta ad iniziare...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('⚔️ Scrotomon Battle Arena - Campo di Battaglia v2.0');
+
+        // Configurazione
+        const CONFIG = {
+            sheetId: '1-BE3quA05MWjAPhHWTJOca1hNv9nD5TU4aDRXWI0nxA',
+            apiKey: 'AIzaSyAox95dStQq99VjjHc_ZUSJDZOtnJDuLcs',
+            range: 'Scrotodex!A:Z'
+        };
+
+        let scrotomonData = [];
+        let battle = {
+            fighter1: null,
+            fighter2: null,
+            currentTurn: 1,
+            isActive: false,
+            turnCount: 0
+        };
+
+        // Avvio automatico
+        window.addEventListener('load', function() {
+            console.log('🎮 Avvio sistema battaglia...');
+            loadScrotomonData();
+        });
+
+        // Carica dati Scrotomon
+        async function loadScrotomonData() {
+            try {
+                const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.sheetId}/values/${CONFIG.range}?key=${CONFIG.apiKey}`;
+                
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                if (!data.values || data.values.length === 0) {
+                    throw new Error('Nessun dato trovato');
+                }
+
+                processData(data.values);
+                
+            } catch (error) {
+                console.error('❌ Errore caricamento:', error);
+                showError('Errore di connessione: ' + error.message);
+            }
+        }
+
+        function processData(values) {
+            scrotomonData = [];
+            
+            for (let i = 1; i < values.length; i++) {
+                const row = values[i];
+                const name = row[0];
+                const lives = parseInt(row[2]) || 1;
+                const imageData = row[3];
+                const defense = parseInt(row[5]) || 10;
+                const attack = parseInt(row[6]) || 5;
+                
+                if (name && name.trim()) {
+                    let imageUrl = null;
+                    if (imageData) {
+                        const driveId = extractDriveId(imageData.toString());
+                        if (driveId) {
+                            imageUrl = `https://lh3.googleusercontent.com/d/${driveId}`;
+                        }
+                    }
+                    
+                    scrotomonData.push({
+                        id: i,
+                        name: name.trim(),
+                        lives: lives,
+                        maxLives: lives,
+                        defense: defense,
+                        attack: attack,
+                        imageUrl: imageUrl
+                    });
+                }
+            }
+            
+            console.log(`✅ Caricati ${scrotomonData.length} Scrotomon`);
+            populateSelectors();
+        }
+
+        function extractDriveId(text) {
+            if (!text) return null;
+            
+            const cleanText = text.trim();
+            
+            if (cleanText.includes('|')) {
+                const parts = cleanText.split('|');
+                const idPart = parts[1] ? parts[1].trim() : '';
+                return idPart.length > 20 ? idPart : null;
+            }
+            
+            if (/^[a-zA-Z0-9_-]{25,}$/.test(cleanText)) {
+                return cleanText;
+            }
+            
+            const driveMatch = cleanText.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch) return driveMatch[1];
+            
+            const idMatch = cleanText.match(/id=([a-zA-Z0-9_-]+)/);
+            if (idMatch) return idMatch[1];
+            
+            return null;
+        }
+
+        function populateSelectors() {
+            const select1 = document.getElementById('fighter1-select');
+            const select2 = document.getElementById('fighter2-select');
+            
+            select1.innerHTML = '<option value="">Scegli Scrotomon...</option>';
+            select2.innerHTML = '<option value="">Scegli Scrotomon...</option>';
+            
+            scrotomonData.forEach(s => {
+                const option1 = new Option(`${s.name} (❤️${s.lives} ⚔️${s.attack} 🛡️${s.defense})`, s.id);
+                const option2 = new Option(`${s.name} (❤️${s.lives} ⚔️${s.attack} 🛡️${s.defense})`, s.id);
+                select1.add(option1);
+                select2.add(option2);
+            });
+            
+            select1.disabled = false;
+            select2.disabled = false;
+            
+            select1.onchange = checkReadyToBattle;
+            select2.onchange = checkReadyToBattle;
+        }
+
+        function checkReadyToBattle() {
+            const f1 = document.getElementById('fighter1-select').value;
+            const f2 = document.getElementById('fighter2-select').value;
+            const startBtn = document.getElementById('start-btn');
+            
+            if (f1 && f2) {
+                startBtn.disabled = false;
+                if (f1 === f2) {
+                    const sameName = scrotomonData.find(s => s.id == f1).name;
+                    startBtn.textContent = `⚔️ ${sameName} VS ${sameName}`;
+                } else {
+                    startBtn.textContent = '⚔️ Inizia Battaglia';
+                }
+            } else {
+                startBtn.disabled = true;
+                startBtn.textContent = '⚔️ Seleziona combattenti';
+            }
+        }
+
+        function startBattle() {
+            const f1id = document.getElementById('fighter1-select').value;
+            const f2id = document.getElementById('fighter2-select').value;
+            
+            if (!f1id || !f2id) return;
+            
+            // Prepara combattenti
+            battle.fighter1 = JSON.parse(JSON.stringify(scrotomonData.find(s => s.id == f1id)));
+            battle.fighter2 = JSON.parse(JSON.stringify(scrotomonData.find(s => s.id == f2id)));
+            
+            if (f1id === f2id) {
+                battle.fighter1.name += " (1)";
+                battle.fighter2.name += " (2)";
+            }
+            
+            battle.currentTurn = 1;
+            battle.isActive = true;
+            battle.turnCount = 0;
+            
+            // Cambia UI
+            document.getElementById('setup-area').style.display = 'none';
+            document.getElementById('battle-field').classList.add('active');
+            document.getElementById('battle-ui').classList.add('active');
+            
+            setupBattleField();
+            addTurnIndicator();
+            
+            addLog(`🎺 ${battle.fighter1.name} VS ${battle.fighter2.name}!`, 'victory');
+            addLog(`⚔️ Turno di ${battle.fighter1.name}`, 'attack');
+        }
+
+        function setupBattleField() {
+            // Setup sprite 1
+            const sprite1 = document.getElementById('sprite1');
+            if (battle.fighter1.imageUrl) {
+                sprite1.innerHTML = `<img src="${battle.fighter1.imageUrl}" alt="${battle.fighter1.name}">`;
+            } else {
+                sprite1.innerHTML = '<div class="placeholder">⚔️</div>';
+            }
+            
+            // Setup sprite 2  
+            const sprite2 = document.getElementById('sprite2');
+            if (battle.fighter2.imageUrl) {
+                sprite2.innerHTML = `<img src="${battle.fighter2.imageUrl}" alt="${battle.fighter2.name}">`;
+            } else {
+                sprite2.innerHTML = '<div class="placeholder">⚔️</div>';
+            }
+            
+            // Setup UI
+            document.getElementById('name1').textContent = battle.fighter1.name;
+            document.getElementById('name2').textContent = battle.fighter2.name;
+            
+            updateBattleUI();
+        }
+
+        function addTurnIndicator() {
+            // Rimuovi indicatori esistenti
+            document.querySelectorAll('.turn-indicator, .winner-indicator').forEach(el => el.remove());
+            
+            const battleField = document.getElementById('battle-field');
+            const currentSprite = battle.currentTurn === 1 ? 
+                document.getElementById('sprite1') : 
+                document.getElementById('sprite2');
+            
+            const indicator = document.createElement('div');
+            indicator.className = 'turn-indicator';
+            indicator.textContent = '⚔️ IL TUO TURNO';
+            
+            // Aggiungi al campo di battaglia, non allo sprite
+            battleField.appendChild(indicator);
+            
+            // Posiziona sopra lo sprite corrente
+            const spriteX = currentSprite.offsetLeft + (currentSprite.offsetWidth / 2);
+            const spriteY = currentSprite.offsetTop;
+            
+            indicator.style.left = spriteX + 'px';
+            indicator.style.top = (spriteY - 60) + 'px';
+            indicator.style.transform = 'translateX(-50%)';
+        }
+
+        function addWinnerIndicator(winnerSprite) {
+            // Rimuovi tutti gli indicatori esistenti
+            document.querySelectorAll('.turn-indicator, .winner-indicator').forEach(el => el.remove());
+            
+            const battleField = document.getElementById('battle-field');
+            const indicator = document.createElement('div');
+            indicator.className = 'winner-indicator';
+            indicator.innerHTML = '🏆 VINCITORE! 🏆';
+            
+            // Aggiungi al campo di battaglia
+            battleField.appendChild(indicator);
+            
+            // Posiziona sopra lo sprite vincitore
+            const spriteX = winnerSprite.offsetLeft + (winnerSprite.offsetWidth / 2);
+            const spriteY = winnerSprite.offsetTop;
+            
+            indicator.style.left = spriteX + 'px';
+            indicator.style.top = (spriteY - 60) + 'px';
+            indicator.style.transform = 'translateX(-50%)';
+        }
+
+        function updateBattleUI() {
+            const health1 = (battle.fighter1.lives / battle.fighter1.maxLives) * 100;
+            const health2 = (battle.fighter2.lives / battle.fighter2.maxLives) * 100;
+            
+            document.getElementById('health1').style.width = health1 + '%';
+            document.getElementById('health2').style.width = health2 + '%';
+            
+            document.getElementById('lives1').textContent = `❤️ ${battle.fighter1.lives}`;
+            document.getElementById('lives2').textContent = `❤️ ${battle.fighter2.lives}`;
+            
+            // Cambia colore se vita bassa
+            if (health1 <= 33) document.getElementById('health1').classList.add('low');
+            if (health2 <= 33) document.getElementById('health2').classList.add('low');
+        }
+
+        function performAttack() {
+            if (!battle.isActive) return;
+            
+            const attacker = battle.currentTurn === 1 ? battle.fighter1 : battle.fighter2;
+            const defender = battle.currentTurn === 1 ? battle.fighter2 : battle.fighter1;
+            const attackerSprite = battle.currentTurn === 1 ? 
+                document.getElementById('sprite1') : 
+                document.getElementById('sprite2');
+            
+            // Disabilita pulsante attacco e lancia immediatamente il dado
+            const attackBtn = document.getElementById('attack-btn');
+            attackBtn.disabled = true;
+            attackBtn.textContent = 'Lanciando dado...';
+            
+            addLog(`⚔️ ${attacker.name} attacca!`, 'attack');
+            
+            // Lancia il dado immediatamente
+            rollDiceAndResolve(attacker, defender, attackerSprite);
+        }
+
+        function rollDiceAndResolve(attacker, defender, attackerSprite) {
+            const d20Display = document.getElementById('d20-display');
+            
+            // Inizia animazione dado
+            d20Display.classList.add('rolling');
+            
+            // Animazione numeri che cambiano durante il roll
+            let rollCount = 0;
+            const rollInterval = setInterval(() => {
+                const randomNum = Math.floor(Math.random() * 20) + 1;
+                d20Display.textContent = randomNum;
+                rollCount++;
+                
+                if (rollCount >= 15) {
+                    clearInterval(rollInterval);
+                }
+            }, 100);
+            
+            // Risultato finale dopo 2 secondi
+            setTimeout(() => {
+                d20Display.classList.remove('rolling');
+                
+                const diceRoll = Math.floor(Math.random() * 20) + 1;
+                const totalAttack = attacker.attack + diceRoll;
+                
+                // Mostra risultato finale sul dado
+                d20Display.textContent = diceRoll;
+                
+                // Effetto finale sul dado
+                d20Display.style.transform = 'scale(1.2)';
+                d20Display.style.boxShadow = '0 12px 30px rgba(52, 152, 219, 0.6)';
+                
+                setTimeout(() => {
+                    d20Display.style.transform = 'scale(1)';
+                    d20Display.style.boxShadow = '0 8px 20px rgba(52, 152, 219, 0.4)';
+                }, 300);
+                
+                // Controllo regole speciali D20
+                if (diceRoll === 1) {
+                    // FUMBLE - Fallimento automatico
+                    document.getElementById('dice-result').innerHTML = `
+                        <div style="font-size: 1.2rem; margin: 15px 0; line-height: 1.4; color: #e74c3c;">
+                            💀 <strong>FUMBLE!</strong> 💀<br>
+                            🎲 <strong>D20:</strong> 1<br>
+                            ❌ <strong>Fallimento automatico!</strong><br>
+                            😵 <strong>Attacco maldestro</strong>
+                        </div>
+                    `;
+                    
+                    addLog(`💀 FUMBLE! ${attacker.name} fa un errore maldestro con il dado 1!`, 'miss');
+                    addLog(`❌ Attacco fallisce automaticamente indipendentemente dall'attacco`, 'miss');
+                    
+                    // Nessuna animazione, cambia turno
+                    setTimeout(() => {
+                        changeTurn();
+                    }, 2000);
+                    
+                } else if (diceRoll === 20) {
+                    // CRITICO - Doppio danno
+                    document.getElementById('dice-result').innerHTML = `
+                        <div style="font-size: 1.2rem; margin: 15px 0; line-height: 1.4; color: #f39c12;">
+                            ⭐ <strong>CRITICO!</strong> ⭐<br>
+                            🎲 <strong>D20:</strong> 20<br>
+                            ⚔️ <strong>Attacco:</strong> ${attacker.attack}<br>
+                            💥 <strong>DANNO DOPPIO!</strong><br>
+                            📊 <strong>Totale:</strong> <span style="color: #e74c3c; font-size: 1.4rem;">${totalAttack}</span>
+                        </div>
+                    `;
+                    
+                    addLog(`⭐ CRITICO! ${attacker.name} ottiene 20 naturale!`, 'attack');
+                    addLog(`💥 Colpo critico: D20(20) + ATK(${attacker.attack}) = ${totalAttack}`, 'attack');
+                    
+                    // Animazione attacco (i critici colpiscono sempre)
+                    attackerSprite.classList.add('attacking');
+                    
+                    setTimeout(() => {
+                        defender.lives -= 2; // Danno doppio
+                        addLog(`💥💥 COLPO CRITICO! ${defender.name} perde 2 vite! (${defender.lives} rimaste)`, 'attack');
+                        
+                        if (defender.lives <= 0) {
+                            endBattle(attacker);
+                            return;
+                        }
+                        
+                        // Torna in posizione
+                        attackerSprite.classList.remove('attacking');
+                        changeTurn();
+                    }, 1000);
+                    
+                } else {
+                    // Attacco normale
+                    document.getElementById('dice-result').innerHTML = `
+                        <div style="font-size: 1.2rem; margin: 15px 0; line-height: 1.4;">
+                            🎲 <strong>D20:</strong> ${diceRoll}<br>
+                            ⚔️ <strong>Attacco:</strong> ${attacker.attack}<br>
+                            📊 <strong>Totale:</strong> <span style="color: #e74c3c; font-size: 1.4rem;">${totalAttack}</span><br>
+                            🛡️ <strong>Difesa avversario:</strong> ${defender.defense}
+                        </div>
+                    `;
+                    
+                    addLog(`🎯 ${attacker.name}: D20(${diceRoll}) + ATK(${attacker.attack}) = ${totalAttack} vs DEF(${defender.defense})`, 'attack');
+                    
+                    // Risoluzione combattimento normale
+                    setTimeout(() => {
+                        if (totalAttack >= defender.defense) {
+                            // Colpo riuscito - animazione attacco
+                            attackerSprite.classList.add('attacking');
+                            
+                            setTimeout(() => {
+                                defender.lives--;
+                                addLog(`💥 Colpo riuscito! ${defender.name} perde 1 vita (${defender.lives} rimaste)`, 'attack');
+                                
+                                // Aggiorna UI PRIMA di controllare la vittoria
+                                updateBattleUI();
+                                
+                                if (defender.lives <= 0) {
+                                    setTimeout(() => {
+                                        endBattle(attacker);
+                                    }, 300); // Piccola pausa per vedere le vite a 0
+                                    return;
+                                }
+                                
+                                // Torna in posizione
+                                attackerSprite.classList.remove('attacking');
+                                changeTurn();
+                            }, 1000);
+                        } else {
+                            // Colpo mancato - nessuna animazione sprite
+                            addLog(`🛡️ Attacco parato! Non abbastanza forte per superare la difesa`, 'miss');
+                            setTimeout(() => {
+                                changeTurn();
+                            }, 1500);
+                        }
+                    }, 1000);
+                }
+                
+            }, 2000); // Durata animazione dado
+        }
+
+        function changeTurn() {
+            battle.currentTurn = battle.currentTurn === 1 ? 2 : 1;
+            battle.turnCount++;
+            
+            addTurnIndicator();
+            updateBattleUI();
+            
+            const nextPlayer = battle.currentTurn === 1 ? battle.fighter1.name : battle.fighter2.name;
+            addLog(`🔄 Turno di ${nextPlayer}`, 'attack');
+            
+            // Riabilita controlli per il nuovo turno
+            const attackBtn = document.getElementById('attack-btn');
+            const diceResult = document.getElementById('dice-result');
+            
+            attackBtn.disabled = false;
+            attackBtn.textContent = '🎲 Attacca!';
+            diceResult.innerHTML = '';
+            
+            // Reset dado alla posizione neutrale
+            const d20Display = document.getElementById('d20-display');
+            d20Display.textContent = '20';
+            d20Display.style.transform = 'scale(1)';
+            d20Display.style.boxShadow = '0 8px 20px rgba(52, 152, 219, 0.4)';
+        }
+
+        function endBattle(winner) {
+            battle.isActive = false;
+            
+            // Disabilita controllo di battaglia
+            const attackBtn = document.getElementById('attack-btn');
+            attackBtn.disabled = true;
+            attackBtn.textContent = '🏆 Battaglia terminata';
+            
+            // Identifica sprite vincitore e perdente
+            const winnerSprite = battle.currentTurn === 1 ? 
+                document.getElementById('sprite1') : 
+                document.getElementById('sprite2');
+            const loserSprite = battle.currentTurn === 1 ? 
+                document.getElementById('sprite2') : 
+                document.getElementById('sprite1');
+            
+            addLog(`🏆 ${winner.name} vince la battaglia!`, 'victory');
+            addLog(`📊 Battaglia durata ${battle.turnCount} turni`, 'victory');
+            
+            // Rimuovi indicatori turno esistenti
+            document.querySelectorAll('.turn-indicator').forEach(el => el.remove());
+            
+            // Reset animazioni sprite esistenti
+            document.querySelectorAll('.fighter-sprite').forEach(sprite => {
+                sprite.classList.remove('attacking');
+            });
+            
+            // Animazione finale: vincitore e perdente
+            setTimeout(() => {
+                // Animazione sconfitta per il perdente
+                loserSprite.classList.add('defeated');
+                
+                // Animazione vittoria per il vincitore
+                winnerSprite.classList.add('victorious');
+                
+                // Mostra indicatore vincitore
+                setTimeout(() => {
+                    addWinnerIndicator(winnerSprite);
+                }, 500);
+                
+                // Log finale dopo le animazioni
+                setTimeout(() => {
+                    addLog(`💀 ${battle.currentTurn === 1 ? battle.fighter2.name : battle.fighter1.name} è sconfitto!`, 'miss');
+                    addLog(`🎉 Complimenti a ${winner.name}!`, 'victory');
+                }, 1000);
+                
+            }, 500);
+        }
+
+        function resetBattle() {
+            // Reset completo dello stato battaglia
+            battle = {
+                fighter1: null,
+                fighter2: null,
+                currentTurn: 1,
+                isActive: false,
+                turnCount: 0
+            };
+            
+            // Torna alla schermata setup
+            document.getElementById('setup-area').style.display = 'block';
+            document.getElementById('battle-field').classList.remove('active');
+            document.getElementById('battle-ui').classList.remove('active');
+            
+            // Reset selettori
+            document.getElementById('fighter1-select').value = '';
+            document.getElementById('fighter2-select').value = '';
+            checkReadyToBattle();
+            
+            // Reset sprite e animazioni (incluse quelle di vittoria/sconfitta)
+            document.querySelectorAll('.fighter-sprite').forEach(sprite => {
+                sprite.classList.remove('attacking', 'defeated', 'victorious');
+                sprite.innerHTML = '<div class="placeholder">⚔️</div>';
+                sprite.style.transform = ''; // Reset transform
+                sprite.style.opacity = ''; // Reset opacity
+            });
+            
+            // Reset UI battaglia
+            const attackBtn = document.getElementById('attack-btn');
+            const diceResult = document.getElementById('dice-result');
+            const d20Display = document.getElementById('d20-display');
+            
+            attackBtn.disabled = false;
+            attackBtn.textContent = '🎲 Attacca!';
+            diceResult.innerHTML = '';
+            
+            // Reset dado
+            d20Display.textContent = '20';
+            d20Display.classList.remove('rolling');
+            d20Display.style.transform = 'scale(1)';
+            d20Display.style.boxShadow = '0 8px 20px rgba(52, 152, 219, 0.4)';
+            
+            // Reset log e indicatori (inclusi quelli di vittoria)
+            document.getElementById('battle-log').innerHTML = '<div class="log-entry">Battaglia pronta ad iniziare...</div>';
+            document.querySelectorAll('.turn-indicator, .winner-indicator').forEach(el => el.remove());
+            
+            console.log('🔄 Battaglia completamente resettata');
+        }
+
+        function addLog(message, type = '') {
+            const log = document.getElementById('battle-log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = message;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function showError(message) {
+            const select1 = document.getElementById('fighter1-select');
+            const select2 = document.getElementById('fighter2-select');
+            
+            select1.innerHTML = `<option value="">${message}</option>`;
+            select2.innerHTML = `<option value="">${message}</option>`;
+        }
+
+        console.log('✅ Sistema battaglia inizializzato');
+    </script>
+</body>
+</html>

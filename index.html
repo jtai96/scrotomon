@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"a94bb313802c96eb30db69f75c1698e2"})});</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Scrotomon - Hub Principale</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 30px 30px;
+            animation: float 25s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -30px) rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .main-content {
+            padding: 60px 40px;
+            background: #f8fafc;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro-section h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            color: #718096;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .navigation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-card:hover::before {
+            left: 100%;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* Stili specifici per ogni card */
+        .nav-card.registro {
+            border-color: #667eea;
+        }
+
+        .nav-card.registro:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-card.scrotodex {
+            border-color: #e53e3e;
+        }
+
+        .nav-card.scrotodex:hover {
+            border-color: #e53e3e;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .nav-card.jchiappybird {
+            border-color: #38a169;
+        }
+
+        .nav-card.jchiappybird:hover {
+            border-color: #38a169;
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            color: white;
+        }
+
+        .nav-card.oggetti {
+            border-color: #d69e2e;
+        }
+
+        .nav-card.oggetti:hover {
+            border-color: #d69e2e;
+            background: linear-gradient(135deg, #d69e2e, #b7791f);
+            color: white;
+        }
+
+        .nav-card.battle {
+            border-color: #e53e3e;
+        }
+
+        .nav-card.battle:hover {
+            border-color: #e53e3e;
+            background: linear-gradient(135deg, #e53e3e, #742a2a);
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-card:hover .nav-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: block;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-card:hover .nav-image {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .nav-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-card:hover .nav-description {
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #edf2f7;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+                letter-spacing: 1px;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .main-content {
+                padding: 40px 20px;
+            }
+
+            .intro-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .navigation-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .nav-card {
+                padding: 30px 20px;
+            }
+
+            .nav-icon {
+                font-size: 3rem;
+            }
+
+            .nav-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .nav-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-card {
+                padding: 25px 15px;
+            }
+
+            .nav-icon {
+                font-size: 2.5rem;
+            }
+
+            .nav-image {
+                width: 50px;
+                height: 50px;
+            }
+
+            .nav-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Sistema Scrotomon</h1>
+            <p>Il gioco di HummuseParquet, seguici su Twitch!</p>
+        </div>
+
+        <div class="main-content">
+            <div class="intro-section">
+                <h2>Benvenuto nel Sistema Scrotomon</h2>
+                <p>Accedi a tutti gli strumenti per gestire il mondo degli Scrotomon. Esplora il registro degli allenatori, consulta l'enciclopedia completa e divertiti con JChiappyBird!</p>
+            </div>
+
+            <div class="navigation-grid">
+                <a href="regiscroto.html" class="nav-card registro">
+                    <span class="nav-icon">👤</span>
+                    <h3 class="nav-title">Registro Allenatori</h3>
+                    <p class="nav-description">Consulta il database completo di tutti gli allenatori Scrotomon registrati e i loro team.</p>
+                </a>
+
+                <a href="scrotodex.html" class="nav-card scrotodex">
+                    <span class="nav-icon">📚</span>
+                    <h3 class="nav-title">Scrotodex</h3>
+                    <p class="nav-description">Enciclopedia completa di tutti gli Scrotomon con statistiche, rarità e informazioni dettagliate.</p>
+                </a>
+
+                <a href="oggetti.html" class="nav-card oggetti">
+                    <span class="nav-icon">⚔️</span>
+                    <h3 class="nav-title">Oggetti Allenatori</h3>
+                    <p class="nav-description">Consulta l'equipaggiamento di tutti gli allenatori: armi, scudi e sprite personaggio.</p>
+                </a>
+
+                <a href="battle_simulator.html" class="nav-card battle">
+                    <span class="nav-icon">👾</span>
+                    <h3 class="nav-title">Battle Simulator</h3>
+                    <p class="nav-description">Simula i combattimenti Scrotomon a turni: scegli i tuoi fighter e combatti!</p>
+                </a>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="https://jchiappybird.netlify.app/" class="nav-card jchiappybird" target="_blank" style="display:inline-flex; align-items:center; gap:15px; padding:20px 35px; max-width:400px; text-align:left;">
+                    <img src="https://i.imgur.com/iHdrodg.png" alt="JChiappyBird" style="width:50px;height:50px;object-fit:cover;border-radius:10px;flex-shrink:0;">
+                    <div>
+                        <h3 class="nav-title" style="font-size:1.3rem; margin-bottom:5px;">JChiappyBird</h3>
+                        <p class="nav-description" style="font-size:0.9rem;">Fai volare le chiappone! oh Yeaaah!</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Sistema Scrotomon v2.0 - Piattaforma di gestione completa</p>
+        </div>
+    </div>
+
+    <script>
+        // Animazione di entrata per le card
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.nav-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200 + 500);
+            });
+        });
+
+        // Effetto parallax leggero per l'header
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        console.log('🎮 Sistema Scrotomon - Hub Principale');
+    </script>
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"a94bb313802c96eb30db69f75c1698e2"})});</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Allenatori Scrotomon</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #667eea;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .home-btn:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+
+        .home-btn:active {
+            transform: translateY(0);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .search-section {
+            padding: 30px 40px;
+            border-bottom: 2px solid #e9ecef;
+            background: white;
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            max-width: 400px;
+            padding: 12px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+        }
+
+        .search-btn, .reset-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .search-btn:hover {
+            background: #5a67d8;
+        }
+
+        .reset-btn {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .reset-btn:hover {
+            background: #dee2e6;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .trainers-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .trainer-section {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .trainer-section:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .trainer-header {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .trainer-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .trainer-badge {
+            font-size: 1.3rem;
+        }
+
+        .trainer-count {
+            font-size: 1rem;
+            color: #666;
+            background: #e9ecef;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .scrotomon-slots {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 15px;
+            max-width: 100%;
+        }
+
+        .scrotomon-slot {
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .slot-header {
+            font-size: 0.7rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            background: #f8f9fa;
+            padding: 1px 4px;
+            border-radius: 2px;
+            border: 1px solid #e9ecef;
+            line-height: 1;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scrotomon-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px 10px;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0;
+        }
+
+        .scrotomon-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .scrotomon-image {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 8px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .scrotomon-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: opacity 0.3s ease;
+        }
+
+        .scrotomon-image .placeholder {
+            font-size: 28px;
+            color: #ccc;
+        }
+
+        .scrotomon-name {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .scrotomon-stats {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .stat-def {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #3182ce;
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: 6px;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+
+        .stat-atk {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #e53e3e;
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 6px;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+
+        .status-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-connected { background: #51cf66; }
+        .status-loading { background: #ffd43b; }
+        .status-error { background: #ff6b6b; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 60px 20px 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .home-btn {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .search-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-input {
+                max-width: 100%;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .trainer-header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            /* SCROLL ORIZZONTALE PER MOBILE */
+            .scrotomon-slots {
+                padding: 20px;
+                display: flex;
+                gap: 15px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: #667eea #f1f1f1;
+                grid-template-columns: none;
+            }
+            
+            .scrotomon-slots::-webkit-scrollbar {
+                height: 6px;
+            }
+            
+            .scrotomon-slots::-webkit-scrollbar-track {
+                background: #f1f1f1;
+                border-radius: 3px;
+            }
+            
+            .scrotomon-slots::-webkit-scrollbar-thumb {
+                background: #667eea;
+                border-radius: 3px;
+            }
+            
+            .scrotomon-slots::-webkit-scrollbar-thumb:hover {
+                background: #5a67d8;
+            }
+            
+            .scrotomon-slot {
+                min-width: 140px;
+                flex-shrink: 0;
+                scroll-snap-align: start;
+            }
+            
+            .slot-header {
+                font-size: 0.65rem;
+                padding: 1px 3px;
+                margin-bottom: 4px;
+                height: 14px;
+                letter-spacing: 0.2px;
+            }
+            
+            .scrotomon-image {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .scrotomon-name {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="home-btn">
+                <span>🏠</span>
+                Home
+            </a>
+            <h1>Registro Allenatori Scrotomon</h1>
+            <p>Database completo degli allenatori</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-controls">
+                <input type="text" class="search-input" id="trainer-search" placeholder="Cerca allenatore..." disabled>
+                <button class="search-btn" onclick="searchTrainer()" disabled>Cerca</button>
+                <button class="reset-btn" onclick="clearSearch()">Reset</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="trainers-list">
+                <div class="loading">
+                    Caricamento registro allenatori...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <span class="status-indicator status-loading" id="connection-status"></span>
+        <span id="status-text">Caricamento in corso...</span>
+    </div>
+
+    <script>
+        // Configurazione
+        const CONFIG = {
+            sheetId: '1-BE3quA05MWjAPhHWTJOca1hNv9nD5TU4aDRXWI0nxA',
+            apiKey: 'AIzaSyAox95dStQq99VjjHc_ZUSJDZOtnJDuLcs',
+            range: 'regiscroto!A:AT',
+            scrotodexRange: 'Scrotodex!A:G'
+        };
+
+        let trainersData = {};
+        let isConnected = false;
+        let totalScrotomon = 0;
+        // Lookup table: nome (lowercase) -> { def, atk }
+        let scrotodexStats = {};
+
+        // Avvio automatico
+        window.addEventListener('load', function() {
+            console.log('🚀 Avvio Registro Allenatori Scrotomon');
+            setTimeout(connectToSheet, 1000);
+        });
+
+        function extractDriveId(text) {
+            if (!text || typeof text !== 'string') return null;
+            
+            const cleanText = text.trim();
+            
+            // Se è già un ID (stringa alfanumerica lunga)
+            if (/^[a-zA-Z0-9_-]{25,}$/.test(cleanText)) {
+                return cleanText;
+            }
+            
+            // Se contiene un URL di Google Drive, estrai l'ID
+            const driveMatch = cleanText.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch) {
+                return driveMatch[1];
+            }
+            
+            // Se contiene "id=" (formato uc)
+            const idMatch = cleanText.match(/id=([a-zA-Z0-9_-]+)/);
+            if (idMatch) {
+                return idMatch[1];
+            }
+            
+            return null;
+        }
+
+        function createDriveImageUrl(driveId) {
+            if (!driveId) return null;
+            return `https://lh3.googleusercontent.com/d/${driveId}`;
+        }
+
+        function createDriveImageUrlFallback(driveId) {
+            if (!driveId) return null;
+            
+            return [
+                `https://lh3.googleusercontent.com/d/${driveId}`,
+                `https://drive.google.com/thumbnail?id=${driveId}&sz=w400-h400`,
+                `https://drive.google.com/uc?id=${driveId}`,
+                `https://drive.google.com/uc?export=download&id=${driveId}`
+            ];
+        }
+
+        function tryFallbackImage(imgElement, driveId, attemptIndex) {
+            const fallbackUrls = createDriveImageUrlFallback(driveId);
+            
+            if (attemptIndex < fallbackUrls.length) {
+                imgElement.onload = function() {
+                    this.style.opacity = '1';
+                };
+                
+                imgElement.onerror = function() {
+                    tryFallbackImage(this, driveId, attemptIndex + 1);
+                };
+                
+                imgElement.src = fallbackUrls[attemptIndex];
+            } else {
+                imgElement.style.display = 'none';
+                const placeholder = imgElement.parentElement.querySelector('.placeholder');
+                if (placeholder) {
+                    placeholder.style.display = 'block';
+                }
+            }
+        }
+
+        function updateStatus(status, message) {
+            const statusIndicator = document.getElementById('connection-status');
+            const statusText = document.getElementById('status-text');
+            
+            statusIndicator.className = `status-indicator status-${status}`;
+            statusText.textContent = message;
+            
+            isConnected = (status === 'connected');
+            console.log(`📊 Status: ${status} - ${message}`);
+        }
+
+        async function connectToSheet() {
+            updateStatus('loading', 'Connessione in corso...');
+            
+            try {
+                // Carica in parallelo registro e scrotodex (per stats ATK/DEF)
+                const [success] = await Promise.all([
+                    fetchSheetData(),
+                    fetchScrotodexStats()
+                ]);
+                
+                if (success) {
+                    updateStatus('connected', `Connesso! ${Object.keys(trainersData).length} allenatori`);
+                    
+                    // Abilita la ricerca
+                    document.getElementById('trainer-search').disabled = false;
+                    document.querySelector('.search-btn').disabled = false;
+                    
+                    // Mostra i dati
+                    displayAllTrainers();
+                    
+                    console.log('🎉 Sistema operativo!');
+                } else {
+                    updateStatus('error', 'Errore connessione');
+                }
+            } catch (error) {
+                console.error('❌ Errore:', error);
+                updateStatus('error', `Errore: ${error.message}`);
+                showErrorMessage('Errore di connessione', error.message);
+            }
+        }
+
+        async function fetchScrotodexStats() {
+            const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.sheetId}/values/${CONFIG.scrotodexRange}?key=${CONFIG.apiKey}`;
+            try {
+                const response = await fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' }, mode: 'cors' });
+                if (!response.ok) return;
+                const data = await response.json();
+                if (!data.values || data.values.length < 2) return;
+                const rows = data.values.slice(1); // salta header
+                rows.forEach(row => {
+                    const name = row[0] ? row[0].toString().trim().toLowerCase() : null;
+                    const def = row[5] ? row[5].toString().trim() : null;
+                    const atk = row[6] ? row[6].toString().trim() : null;
+                    if (name) {
+                        scrotodexStats[name] = { def, atk };
+                    }
+                });
+                console.log(`📊 Scrotodex stats caricati: ${Object.keys(scrotodexStats).length} entry`);
+            } catch (e) {
+                console.warn('⚠️ Impossibile caricare stats Scrotodex:', e);
+            }
+        }
+
+        async function fetchSheetData() {
+            const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.sheetId}/values/${CONFIG.range}?key=${CONFIG.apiKey}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    mode: 'cors'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (!data.values || data.values.length === 0) {
+                    throw new Error('Nessun dato trovato nel foglio');
+                }
+
+                processSheetData(data.values);
+                return true;
+                
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        function processSheetData(values) {
+            trainersData = {};
+            totalScrotomon = 0;
+            
+            if (!values || values.length === 0) return;
+            
+            const headers = values[0];
+            const dataRows = values.slice(1);
+            
+            dataRows.forEach((row, index) => {
+                const trainerName = row[0];
+                
+                if (!trainerName) return;
+                
+                const cleanTrainerName = trainerName.toString().trim();
+                if (cleanTrainerName === '' || cleanTrainerName === 'undefined' || cleanTrainerName === 'null') return;
+                
+                const scrotomon = [];
+                
+                // Elabora colonne da 1 in poi (salta colonna nome trainer)
+                for (let i = 1; i < row.length; i++) {
+                    const cellValue = row[i];
+                    
+                    if (cellValue !== undefined && cellValue !== null && cellValue.toString().trim() !== '') {
+                        const cellText = cellValue.toString().trim();
+                        
+                        // Controlla se c'è un separatore "|" per dividere nome e ID
+                        let pokemonName = '';
+                        let driveId = null;
+                        
+                        if (cellText.includes('|')) {
+                            // Formato: "Nome Pokemon | ID_Drive"
+                            const parts = cellText.split('|');
+                            pokemonName = parts[0].trim();
+                            const idPart = parts[1] ? parts[1].trim() : '';
+                            driveId = extractDriveId(idPart);
+                        } else {
+                            // Solo ID, cerca di estrarre il nome dal contesto o usa default
+                            driveId = extractDriveId(cellText);
+                            pokemonName = driveId ? 'Scrotomon' : cellText;
+                        }
+                        
+                        const imageUrl = driveId ? createDriveImageUrl(driveId) : null;
+                        
+                        scrotomon.push({
+                            position: i,
+                            data: cellText,
+                            stats: pokemonName,
+                            name: pokemonName,
+                            driveId: driveId,
+                            imageUrl: imageUrl
+                        });
+                        totalScrotomon++;
+                    }
+                }
+                
+                if (scrotomon.length > 0) {
+                    trainersData[cleanTrainerName] = scrotomon;
+                }
+            });
+        }
+
+        function getTrainerBadge(position, scrotomonCount) {
+            // Solo icona utente per tutti
+            return '👤';
+        }
+
+        function displayAllTrainers() {
+            if (!isConnected || Object.keys(trainersData).length === 0) {
+                return;
+            }
+
+            const trainersListDiv = document.getElementById('trainers-list');
+            
+            // Ordina allenatori ALFABETICAMENTE
+            const sortedTrainers = Object.entries(trainersData).sort((a, b) => 
+                a[0].localeCompare(b[0], 'it', { sensitivity: 'base' })
+            );
+            
+            let html = '<div class="trainers-grid">';
+            
+            sortedTrainers.forEach(([trainerName, scrotomon]) => {
+                const badge = getTrainerBadge(0, scrotomon.length);
+                
+                html += `
+                    <div class="trainer-section" onclick="showTrainerDetail('${trainerName}')">
+                        <div class="trainer-header">
+                            <div class="trainer-name">
+                                <span class="trainer-badge">${badge}</span>
+                                ${trainerName}
+                            </div>
+                            <div class="trainer-count">${scrotomon.length} Scrotomon</div>
+                        </div>
+                        <div class="scrotomon-slots">
+                `;
+                
+                scrotomon.forEach((pokemon, index) => {
+                    html += `
+                        <div class="scrotomon-slot">
+                            <div class="slot-header">Slot ${pokemon.position}</div>
+                            <div class="scrotomon-card">
+                                <div class="scrotomon-image">
+                    `;
+                    
+                    if (pokemon.imageUrl) {
+                        html += `
+                            <img src="${pokemon.imageUrl}" 
+                                 alt="${pokemon.name}"
+                                 onload="this.style.opacity='1'"
+                                 onerror="tryFallbackImage(this, '${pokemon.driveId}', 0)"
+                                 style="opacity: 0; transition: opacity 0.3s;">
+                            <div class="placeholder" style="display: none;">🎮</div>
+                        `;
+                    } else {
+                        html += '<div class="placeholder">🎮</div>';
+                    }
+                    
+                    const statsKey = pokemon.name.toLowerCase();
+                    const stats = scrotodexStats[statsKey];
+                    const statsHtml = (stats && (stats.def || stats.atk)) ? `
+                        <div class="scrotomon-stats">
+                            ${stats.def !== null ? `<span class="stat-def">DEF: ${stats.def}</span>` : ''}
+                            ${stats.atk !== null ? `<span class="stat-atk">ATK: ${stats.atk}</span>` : ''}
+                        </div>` : '';
+
+                    html += `
+                                </div>
+                                <div class="scrotomon-name">${pokemon.name}</div>
+                                ${statsHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            trainersListDiv.innerHTML = html;
+        }
+
+        function showTrainerDetail(trainerName) {
+            // Per ora manteniamo la vista principale
+            // Eventualmente si può aggiungere una vista dettaglio
+            console.log(`Cliccato su: ${trainerName}`);
+        }
+
+        function searchTrainer() {
+            if (!isConnected) return;
+
+            const searchTerm = document.getElementById('trainer-search').value.trim().toLowerCase();
+            
+            if (searchTerm === '') {
+                displayAllTrainers();
+                return;
+            }
+
+            // Filtra allenatori
+            const filteredTrainers = Object.entries(trainersData).filter(([name, pokemon]) => 
+                name.toLowerCase().includes(searchTerm)
+            );
+
+            if (filteredTrainers.length > 0) {
+                displayFilteredTrainers(filteredTrainers);
+            } else {
+                showNoResults(searchTerm);
+            }
+        }
+
+        function displayFilteredTrainers(filteredTrainers) {
+            const trainersListDiv = document.getElementById('trainers-list');
+            
+            // Ordina alfabeticamente anche i risultati filtrati
+            const sortedTrainers = filteredTrainers.sort((a, b) => 
+                a[0].localeCompare(b[0], 'it', { sensitivity: 'base' })
+            );
+            
+            let html = '<div class="trainers-grid">';
+            
+            sortedTrainers.forEach(([trainerName, scrotomon]) => {
+                const badge = getTrainerBadge(0, scrotomon.length);
+                
+                html += `
+                    <div class="trainer-section">
+                        <div class="trainer-header">
+                            <div class="trainer-name">
+                                <span class="trainer-badge">${badge}</span>
+                                ${trainerName}
+                            </div>
+                            <div class="trainer-count">${scrotomon.length} Scrotomon</div>
+                        </div>
+                        <div class="scrotomon-slots">
+                `;
+                
+                scrotomon.forEach((pokemon) => {
+                    html += `
+                        <div class="scrotomon-slot">
+                            <div class="slot-header">Slot ${pokemon.position}</div>
+                            <div class="scrotomon-card">
+                                <div class="scrotomon-image">
+                    `;
+                    
+                    if (pokemon.imageUrl) {
+                        html += `
+                            <img src="${pokemon.imageUrl}" 
+                                 alt="${pokemon.name}"
+                                 onload="this.style.opacity='1'"
+                                 onerror="tryFallbackImage(this, '${pokemon.driveId}', 0)"
+                                 style="opacity: 0; transition: opacity 0.3s;">
+                            <div class="placeholder" style="display: none;">🎮</div>
+                        `;
+                    } else {
+                        html += '<div class="placeholder">🎮</div>';
+                    }
+                    
+                    const statsKeyF = pokemon.name.toLowerCase();
+                    const statsF = scrotodexStats[statsKeyF];
+                    const statsHtmlF = (statsF && (statsF.def || statsF.atk)) ? `
+                        <div class="scrotomon-stats">
+                            ${statsF.def !== null ? `<span class="stat-def">DEF: ${statsF.def}</span>` : ''}
+                            ${statsF.atk !== null ? `<span class="stat-atk">ATK: ${statsF.atk}</span>` : ''}
+                        </div>` : '';
+
+                    html += `
+                                </div>
+                                <div class="scrotomon-name">${pokemon.name}</div>
+                                ${statsHtmlF}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            trainersListDiv.innerHTML = html;
+        }
+
+        function clearSearch() {
+            document.getElementById('trainer-search').value = '';
+            if (isConnected) {
+                displayAllTrainers();
+            }
+        }
+
+        function showNoResults(searchTerm) {
+            const trainersListDiv = document.getElementById('trainers-list');
+            trainersListDiv.innerHTML = `
+                <div class="no-results">
+                    <h2>Nessun risultato per "${searchTerm}"</h2>
+                    <p>Prova con un altro nome</p>
+                </div>
+            `;
+        }
+
+        function showErrorMessage(title, message) {
+            const trainersListDiv = document.getElementById('trainers-list');
+            trainersListDiv.innerHTML = `
+                <div class="no-results">
+                    <h2>❌ ${title}</h2>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        // Event listeners
+        document.getElementById('trainer-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchTrainer();
+            }
+        });
+
+        // Ricerca in tempo reale
+        let searchTimeout;
+        document.getElementById('trainer-search').addEventListener('input', function() {
+            if (!isConnected) return;
+            
+            clearTimeout(searchTimeout);
+            const searchTerm = this.value.trim();
+            
+            if (searchTerm.length > 1) {
+                searchTimeout = setTimeout(searchTrainer, 300);
+            } else if (searchTerm.length === 0) {
+                displayAllTrainers();
+            }
+        });
+
+        console.log('🎮 Registro Allenatori Scrotomon - Con Scroll Mobile');
+    </script>
+</body>
+</html>

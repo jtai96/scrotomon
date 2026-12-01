@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"a94bb313802c96eb30db69f75c1698e2"})});</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oggetti Ennariani - Scrotomon</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 25px 25px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0,0) rotate(0deg); }
+            100% { transform: translate(-25px,-25px) rotate(360deg); }
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .controls-section {
+            background: white;
+            padding: 25px 30px;
+            border-bottom: 3px solid #e2e8f0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box { position: relative; flex: 1; min-width: 200px; }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 18px;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            background: #f7fafc;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #a0aec0;
+        }
+
+        .reset-btn {
+            padding: 12px 22px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            padding: 35px 30px;
+            background: #f7fafc;
+        }
+
+        .ennariani-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .ennariano-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border: 2.5px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .ennariano-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+            border-color: #667eea;
+        }
+
+        .card-top {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            padding: 15px 15px 10px;
+            text-align: center;
+        }
+
+        .ennariano-name {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            word-break: break-word;
+        }
+
+        .sprite-area {
+            background: #1a202c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 90px;
+            padding: 8px;
+        }
+
+        .sprite-img {
+            height: 72px;
+            width: auto;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .ennariano-card:hover .sprite-img {
+            transform: scale(1.1);
+        }
+
+        .sprite-placeholder {
+            font-size: 40px;
+            color: #4a5568;
+        }
+
+        .items-area {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .item-img-wrap {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .item-img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .item-placeholder {
+            font-size: 22px;
+        }
+
+        .item-info { flex: 1; }
+
+        .item-label {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .item-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-transform: capitalize;
+        }
+
+        .no-item {
+            color: #a0aec0;
+            font-style: italic;
+            font-size: 0.78rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 80px;
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .loading::before {
+            content: '⚔️';
+            font-size: 60px;
+            display: block;
+            margin-bottom: 20px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #718096;
+            font-size: 18px;
+            grid-column: 1/-1;
+        }
+
+        .stats-bar {
+            background: #edf2f7;
+            padding: 12px 30px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #718096;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .status-bar {
+            position: fixed;
+            top: 20px; right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 10px 18px;
+            border-radius: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .dot-loading { background: #ffd43b; }
+        .dot-ok { background: #51cf66; }
+        .dot-err { background: #ff6b6b; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.15); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2rem; }
+            .header { padding: 60px 20px 30px; }
+            .main-content { padding: 20px 15px; }
+            .ennariani-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="home-btn">🏠 Home</a>
+            <h1>⚔️ Oggetti Ennariani</h1>
+            <p>Equipaggiamento di tutti gli allenatori</p>
+        </div>
+
+        <div class="stats-bar" id="stats-bar" style="display:none;">
+            <span id="stat-total">0 ennariani</span>
+            <span id="stat-shown">0 visualizzati</span>
+        </div>
+
+        <div class="controls-section">
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input"
+                    placeholder="Cerca ennariano..." disabled>
+                <span class="search-icon">🔍</span>
+            </div>
+            <button class="reset-btn" onclick="resetSearch()">🔄 Reset</button>
+        </div>
+
+        <div class="main-content">
+            <div class="ennariani-grid" id="ennariani-list">
+                <div class="loading" style="grid-column:1/-1;">Caricamento equipaggiamenti...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <span class="status-dot dot-loading" id="status-dot"></span>
+        <span id="status-text">Connessione...</span>
+    </div>
+
+    <script>
+        const CONFIG = {
+            sheetId: '1-BE3quA05MWjAPhHWTJOca1hNv9nD5TU4aDRXWI0nxA',
+            apiKey:  'AIzaSyAox95dStQq99VjjHc_ZUSJDZOtnJDuLcs',
+            range:   'Oggetti!A:G'
+        };
+
+        // Mappa nome item → Drive ID immagine
+        // Armi
+        const ARMI = {
+            'gexcalibur':  '1JRptHSov4Nr7PhAjacK2X6VD3s5cfdXN',
+            'ennariana':   '1JKwzgSby5ATbGouOQJKgo8BVCRG_omTw',
+            'normale':     '1QanL2cn6gAdzWUgiyyYU3GwxxmyL0xLp',
+            'legno':       '1sr2atW5rUJd3tI5HsJ0VoBgyXX6QlXBY',
+            'scrotale':    '1s4AKly8VHKiArfr1XKJhwSe38GgYCmf9',
+            // alias vecchi per retrocompatibilità
+            'gold':        '1JKwzgSby5ATbGouOQJKgo8BVCRG_omTw',
+            'base':        '1sr2atW5rUJd3tI5HsJ0VoBgyXX6QlXBY',
+        };
+        // Scudi
+        const SCUDI = {
+            'ennariano':   '1b_5BOi1lAvh-RrDacNIIyOhxAl9s6RlF',
+            'legno':       '1-yZb01T3k0e1fc78x5pmemYwN4ZMS6KO',
+            'metallo':     '12wLXmAx-ZmlcjMXevitT53tFrHJ7GERe',
+            'scrotale':    '1dsjIt0bOO669l2MWaZOjUjGSH369g3qy',
+        };
+        // Sprite (trainerf / trainerm dalla stessa cartella)
+        const SPRITES = {
+            'f': '1do6B2Wmsw_5IMmMN0BSmOrdjKIopJ2oo',
+            'm': '1zUNg_HhYkFHO7ZiO1os2GcgwMficM5cz',
+        };
+
+        function imgUrl(driveId) {
+            return `https://lh3.googleusercontent.com/d/${driveId}`;
+        }
+
+        function imgFallback(img, driveId, attempt) {
+            const urls = [
+                `https://lh3.googleusercontent.com/d/${driveId}`,
+                `https://drive.google.com/thumbnail?id=${driveId}&sz=w200-h200`,
+                `https://drive.google.com/uc?id=${driveId}`,
+            ];
+            if (attempt < urls.length) {
+                img.onerror = () => imgFallback(img, driveId, attempt + 1);
+                img.src = urls[attempt];
+            } else {
+                img.style.display = 'none';
+                const ph = img.parentElement.querySelector('.item-placeholder, .sprite-placeholder');
+                if (ph) ph.style.display = 'block';
+            }
+        }
+
+        let allData = [];
+        let filtered = [];
+
+        window.addEventListener('load', () => {
+            setTimeout(loadData, 800);
+        });
+
+        async function loadData() {
+            setStatus('loading', 'Caricamento...');
+            try {
+                const url = `https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.sheetId}/values/${CONFIG.range}?key=${CONFIG.apiKey}`;
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                if (!data.values || data.values.length < 2) throw new Error('Nessun dato');
+
+                processData(data.values);
+                setStatus('ok', `${allData.length} ennariani caricati`);
+                document.getElementById('search-input').disabled = false;
+                render();
+            } catch(e) {
+                setStatus('err', `Errore: ${e.message}`);
+                document.getElementById('ennariani-list').innerHTML =
+                    `<div class="no-results">❌ Errore di caricamento: ${e.message}</div>`;
+            }
+        }
+
+        function processData(values) {
+            allData = [];
+            const rows = values.slice(1); // salta header
+            rows.forEach(row => {
+                const name = row[0] ? row[0].trim() : '';
+                if (!name) return;
+                // colonne E=4 sprite, F=5 arma, G=6 scudo (testo inserito manualmente)
+                const spriteKey = (row[4] || '').trim().toLowerCase();
+                const armaKey   = (row[5] || '').trim().toLowerCase();
+                const scudoKey  = (row[6] || '').trim().toLowerCase();
+
+                allData.push({ name, spriteKey, armaKey, scudoKey });
+            });
+        }
+
+        function render() {
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+            filtered = search
+                ? allData.filter(e => e.name.toLowerCase().includes(search))
+                : [...allData];
+
+            const container = document.getElementById('ennariani-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="no-results">🔍 Nessun ennariano trovato</div>`;
+                updateStats();
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(e => {
+                const spriteId = SPRITES[e.spriteKey] || null;
+                const armaId   = ARMI[e.armaKey]   || null;
+                const scudoId  = SCUDI[e.scudoKey]  || null;
+
+                const armaLabel   = e.armaKey   || '—';
+                const scudoLabel  = e.scudoKey  || '—';
+
+                html += `
+                <div class="ennariano-card">
+                    <div class="card-top">
+                        <div class="ennariano-name">👤 ${e.name}</div>
+                    </div>
+                    <div class="sprite-area">
+                        ${spriteId ? `
+                            <img class="sprite-img"
+                                src="${imgUrl(spriteId)}"
+                                alt="${e.name}"
+                                onload="this.style.opacity='1'"
+                                onerror="imgFallback(this,'${spriteId}',1)"
+                                style="opacity:0; transition:opacity 0.3s;">
+                            <span class="sprite-placeholder" style="display:none;">🧍</span>
+                        ` : `<span class="sprite-placeholder">🧍</span>`}
+                    </div>
+                    <div class="items-area">
+                        <div class="item-row">
+                            <div class="item-img-wrap">
+                                ${armaId ? `
+                                    <img class="item-img"
+                                        src="${imgUrl(armaId)}"
+                                        alt="${armaLabel}"
+                                        onerror="imgFallback(this,'${armaId}',1)"
+                                        onload="this.style.opacity='1'"
+                                        style="opacity:0; transition:opacity 0.3s;">
+                                    <span class="item-placeholder" style="display:none;">⚔️</span>
+                                ` : `<span class="item-placeholder">⚔️</span>`}
+                            </div>
+                            <div class="item-info">
+                                <div class="item-label">Arma</div>
+                                <div class="item-name ${armaId ? '' : 'no-item'}">${armaLabel}</div>
+                            </div>
+                        </div>
+                        <div class="item-row">
+                            <div class="item-img-wrap">
+                                ${scudoId ? `
+                                    <img class="item-img"
+                                        src="${imgUrl(scudoId)}"
+                                        alt="${scudoLabel}"
+                                        onerror="imgFallback(this,'${scudoId}',1)"
+                                        onload="this.style.opacity='1'"
+                                        style="opacity:0; transition:opacity 0.3s;">
+                                    <span class="item-placeholder" style="display:none;">🛡️</span>
+                                ` : `<span class="item-placeholder">🛡️</span>`}
+                            </div>
+                            <div class="item-info">
+                                <div class="item-label">Scudo</div>
+                                <div class="item-name ${scudoId ? '' : 'no-item'}">${scudoLabel}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            updateStats();
+        }
+
+        function updateStats() {
+            const bar = document.getElementById('stats-bar');
+            bar.style.display = 'flex';
+            document.getElementById('stat-total').textContent = `${allData.length} ennariani`;
+            document.getElementById('stat-shown').textContent = `${filtered.length} visualizzati`;
+        }
+
+        function resetSearch() {
+            document.getElementById('search-input').value = '';
+            render();
+        }
+
+        function setStatus(type, msg) {
+            const dot = document.getElementById('status-dot');
+            dot.className = 'status-dot dot-' + type;
+            document.getElementById('status-text').textContent = msg;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inp = document.getElementById('search-input');
+            inp.addEventListener('input', () => {
+                clearTimeout(window._st);
+                window._st = setTimeout(render, 250);
+            });
+        });
+    </script>
+</body>
+</html>
